@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RASHMIKA👰 Cricket - Expert Match Predictions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            background-image: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #0c4b33 0%, #096148 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%);
+            background-size: 20px 20px;
+            top: -25%;
+            left: -25%;
+            opacity: 0.3;
+        }
+        
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+        
+        .channel-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .channel-name span {
+            color: #ffd700;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px 30px;
+            min-width: 200px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            display: block;
+            color: #ffd700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            color: #096148;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 18px 45px;
+            border-radius: 50px;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(to right, #ffed4e, #fff9b6);
+        }
+        
+        .cta-button i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        /* Benefits Section */
+        .benefits-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 40px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: #0c4b33;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #0c4b33, #096148);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .benefit-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border-top: 5px solid #0c4b33;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: #0c4b33;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-title {
+            font-size: 1.4rem;
+            color: #096148;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        /* Mobile Bottom Bar */
+        .mobile-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #0c4b33;
+            border-radius: 30px 30px 0 0;
+            padding: 20px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            display: none;
+        }
+        
+        .mobile-bottom-bar::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+        
+        .mobile-cta-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            color: #096148;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 18px;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-cta-button:hover {
+            background: linear-gradient(to right, #ffed4e, #fff9b6);
+        }
+        
+        .mobile-cta-button i {
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 20px 15px;
+                border-radius: 10px;
+            }
+            
+            .channel-name {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .stats-container {
+                gap: 20px;
+            }
+            
+            .stat-box {
+                min-width: 150px;
+                padding: 15px 20px;
+            }
+            
+            .stat-value {
+                font-size: 2.2rem;
+            }
+            
+            .cta-button {
+                font-size: 1.3rem;
+                padding: 16px 35px;
+            }
+            
+            .benefits-section {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .mobile-bottom-bar {
+                display: block;
+            }
+            
+            body {
+                padding-bottom: 100px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .channel-name {
+                font-size: 1.8rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .stat-box {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .delay-3 { animation-delay: 0.6s; opacity: 0; }
+        .delay-4 { animation-delay: 0.8s; opacity: 0; }
+        .delay-5 { animation-delay: 1s; opacity: 0; }
+        
+        /* Cricket themed decoration */
+        .cricket-decoration {
+            position: absolute;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .decoration-1 {
+            top: 20px;
+            right: 20px;
+            font-size: 6rem;
+            transform: rotate(45deg);
+        }
+        
+        .decoration-2 {
+            bottom: 20px;
+            left: 20px;
+            font-size: 5rem;
+            transform: rotate(-15deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="cricket-decoration decoration-1">
+                <i class="fas fa-baseball-ball"></i>
+            </div>
+            
+            <div class="profile-section fade-in">
+                <img src="https://d1yei2z3i6k35z.cloudfront.net/13184094/694ac5aac417e_1a8b9d37-f8ec-47ba-9aaa-ac8bdd6834bc.jpeg" alt="RASHMIKA👰 Cricket Profile Picture" class="profile-pic">
+                <h1 class="channel-name">RASHMIKA<span>👰</span> Cricket</h1>
+                <p class="tagline">Expert Cricket Match Predictions</p>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="stats-container fade-in delay-1">
+                <div class="stat-box">
+                    <span class="stat-value">180K+</span>
+                    <span class="stat-label">Members</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value">92%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value">Daily</span>
+                    <span class="stat-label">Updates</span>
+                </div>
+            </div>
+            
+            <!-- CTA Button -->
+            <a href="https://t.me/+vLJ_bAQcyPMyN2Zl" target="_blank" class="cta-button fade-in delay-2">
+                <i class="fab fa-telegram-plane"></i> JOIN TELEGRAM CHANNEL
+            </a>
+            
+            <div class="cricket-decoration decoration-2">
+                <i class="fas fa-trophy"></i>
+            </div>
+        </header>
+        
+        <!-- Benefits Section -->
+        <section class="benefits-section fade-in delay-3">
+            <h2 class="section-title">What You'll Get:</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="benefit-title">Accurate Match Predictions</h3>
+                    <p>Get precise predictions for upcoming cricket matches based on in-depth analysis.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="benefit-title">Live Match Analysis</h3>
+                    <p>Real-time insights and analysis during live matches to help you make informed decisions.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="benefit-title">Expert Gameplay Tips</h3>
+                    <p>Professional tips and strategies from cricket experts to enhance your understanding.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="benefit-title">Premium Predictions FREE</h3>
+                    <p>Access premium-level predictions completely free of charge on our Telegram channel.</p>
+                </div>
+            </div>
+            
+            <!-- Desktop CTA Button -->
+            <div class="text-center fade-in delay-4">
+                <a href="https://t.me/+vLJ_bAQcyPMyN2Zl" target="_blank" class="cta-button">
+                    <i class="fab fa-telegram-plane"></i> JOIN CHANNEL FREE
+                </a>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="fade-in delay-5">
+            <p>© 2023 RASHMIKA👰 Cricket Predictions. All predictions are based on expert analysis.</p>
+            <p>This is an unofficial channel for cricket enthusiasts. We are not affiliated with any official cricket organization.</p>
+        </footer>
+    </div>
+    
+    <!-- Mobile Bottom Bar -->
+    <div class="mobile-bottom-bar">
+        <a href="https://t.me/+vLJ_bAQcyPMyN2Zl" target="_blank" class="mobile-cta-button">
+            <i class="fab fa-telegram-plane"></i> JOIN CHANNEL FREE
+        </a>
+    </div>
+
+    <script>
+        // Simple animation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            // Trigger animations after a short delay
+            setTimeout(() => {
+                fadeElements.forEach(el => {
+                    el.style.opacity = '1';
+                });
+            }, 100);
+            
+            // Add click tracking for analytics (simulated)
+            const buttons = document.querySelectorAll('.cta-button, .mobile-cta-button');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    console.log('Telegram channel link clicked');
+                    // In a real scenario, you would send analytics data here
+                });
+            });
+        });
+    </script>
+</body>
+</html>
